@@ -1,0 +1,40 @@
+/* Custom styles complementing Tailwind */
+
+/* Smooth scrollbar for results div */
+#results::-webkit-scrollbar {
+    width: 8px;
+}
+
+#results::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+#results::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 4px;
+}
+
+#results::-webkit-scrollbar-thumb:hover {
+    background: #999;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+}
+
+/* Input Focus Glow */
+textarea:focus {
+    box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.3);
+}
+
+/* AI Tracker Form Feedback Text Colors */
+.text-green-600 { color: #16a34a; }
+.text-red-500 { color: #ef4444; }
+.text-orange-500 { color: #f97316; }

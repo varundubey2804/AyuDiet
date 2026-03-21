@@ -1,12 +1,13 @@
 import os
-from langchain_ollama import OllamaEmbeddings, OllamaLLM
+from langchain_ollama import OllamaEmbeddings
+from langchain_groq import ChatGroq
 from langchain_community.vectorstores import FAISS
 
 MODEL_PATH = "models/faiss_index"
 
 def init_rag():
     """
-    Load the existing FAISS vectorstore and initialize Ollama LLM.
+    Load the existing FAISS vectorstore and initialize Groq LLM.
     """
     embeddings = OllamaEmbeddings(model="nomic-embed-text")
 
@@ -25,6 +26,10 @@ def init_rag():
     retriever = vectorstore.as_retriever(search_kwargs={"k": 3})
 
     # Initialize LLM
-    llm = OllamaLLM(model="llama3")
+    api_key = os.environ.get("GROQ_API_KEY")
+    if not api_key:
+        raise ValueError("❌ GROQ_API_KEY environment variable not set. Please provide a valid Groq API key.")
+
+    llm = ChatGroq(model="llama3-70b-8192", groq_api_key=api_key)
     
     return retriever, llm

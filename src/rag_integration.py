@@ -31,14 +31,18 @@ class AyurRAGPipeline:
         food_recs = self.food_recommender.recommend_foods(food_query, top_k=5)
 
         # Step 3: Retrieve relevant AyurGenix documents
-        docs = self.retriever.invoke(user_input)
-        context = "\n\n".join([d.page_content for d in docs])
+        try:
+            docs = self.retriever.invoke(user_input)
+            context = "\n\n".join([d.page_content for d in docs])
+        except Exception as e:
+            print(f"Error retrieving documents: {e}")
+            context = ""
 
         # Step 4: Build prompt and get LLM response
         food_names = ", ".join([f['TranslatedRecipeName'] for f in food_recs])
         
         prompt = f"""
-        You are an expert Ayurvedic Doctor.
+        You are an expert Ayurvedic Doctor and Fitness Coach.
         User's dominant Dosha: {dosha}
         User Query: {user_input}
         
@@ -48,13 +52,21 @@ class AyurRAGPipeline:
         Recommended Foods available:
         {food_names}
         
-        Task: Provide a structured Ayurvedic response including lifestyle, diet, and specific reasons for the recommended foods.
+        Task: Provide a structured response with the following sections:
+        1. Ayurvedic Guidance: Lifestyle, diet, and reasons for recommended foods.
+        2. Exercise Itinerary: A short exercise plan suitable for the user's Dosha. Include easily trackable exercises like "Squats" or "Jumping Jacks" so they can be monitored via AI camera.
         """
         
-        response = self.llm.invoke(prompt)
+        try:
+            response = self.llm.invoke(prompt)
+            # Handle different return types based on langchain/groq version
+            advice_text = response.content if hasattr(response, 'content') else str(response)
+        except Exception as e:
+            print(f"Error invoking LLM: {e}")
+            advice_text = "Sorry, I am currently unable to generate personalized advice. Please focus on balancing your Dosha with mindful eating and light exercise like Squats."
         
         return {
             "dosha": dosha,
             "foods": food_recs,
-            "advice": response # .content is often not needed if invoke returns str directly in newer versions
+            "advice": advice_text
         }
