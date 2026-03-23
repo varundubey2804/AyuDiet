@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AyurRAG | AI Ayurveda Doctor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1544367567-0f2fcb046e70?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-gray-800 flex flex-col min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-2xl font-bold text-green-600 flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M11.3 1.046A12.014 12.014 0 0010 1a12.014 12.014 0 00-1.3.046c-2.355.26-4.482 1.487-5.836 3.424A12.006 12.006 0 001.046 8.7C1 9.135 1 9.566 1 10c0 .434.004.865.046 1.3.26 2.355 1.487 4.482 3.424 5.836a12.014 12.014 0 001.23.82c.386.223.794.417 1.218.577.44.167.896.29 1.36.368A12.014 12.014 0 0010 19a12.014 12.014 0 001.3-.046c2.355-.26 4.482-1.487 5.836-3.424A12.006 12.006 0 0018.954 11.3c.042-.435.046-.866.046-1.3 0-.434-.004-.865-.046-1.3a12.006 12.006 0 00-1.818-4.23 12.014 12.014 0 00-5.836-3.424zM10 3a10.012 10.012 0 011.084.06c1.944.215 3.693 1.22 4.8 2.808A10.007 10.007 0 0117.94 10a10.007 10.007 0 01-2.056 4.132 10.014 10.014 0 01-4.8 2.808A10.012 10.012 0 0110 17a10.012 10.012 0 01-1.084-.06 10.014 10.014 0 01-4.8-2.808A10.007 10.007 0 012.06 10a10.007 10.007 0 012.056-4.132 10.014 10.014 0 014.8-2.808A10.012 10.012 0 0110 3z" clip-rule="evenodd" />
+                        </svg>
+                        AyurRAG
+                    </span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="/" class="text-green-600 font-medium px-3 py-2 rounded-md hover:bg-green-50">Home</a>
+                    <a href="/assessment" class="bg-green-600 text-white font-medium px-4 py-2 rounded-md hover:bg-green-700 transition">Get Assessment</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <main class="flex-grow">
+        <div class="hero-bg h-[80vh] flex items-center justify-center">
+            <div class="text-center px-4">
+                <h1 class="text-4xl md:text-6xl font-bold text-white mb-6 tracking-tight">Discover Your Perfect Balance</h1>
+                <p class="text-xl md:text-2xl text-stone-100 mb-8 max-w-2xl mx-auto font-light">
+                    Harnessing the ancient wisdom of Ayurveda and modern AI to provide you with personalized lifestyle, diet, and wellness recommendations.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="/assessment" class="bg-green-600 text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-green-700 transition shadow-lg transform hover:-translate-y-1">
+                        Start Your Free Assessment
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-gray-900">How It Works</h2>
+                    <p class="mt-4 text-lg text-gray-600">Our AI uses advanced algorithms to match ancient remedies to your modern life.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Step 1 -->
+                    <div class="bg-stone-50 p-8 rounded-xl shadow-sm border border-stone-100 text-center hover:shadow-md transition">
+                        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-2xl font-bold text-green-600">1</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Analyze Dosha</h3>
+                        <p class="text-gray-600">Tell us about your physical traits, sleep patterns, and symptoms to discover your dominant Dosha (Vata, Pitta, Kapha).</p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="bg-stone-50 p-8 rounded-xl shadow-sm border border-stone-100 text-center hover:shadow-md transition">
+                        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-2xl font-bold text-green-600">2</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Get Recommendations</h3>
+                        <p class="text-gray-600">Our AI engine instantly curates a list of foods, exercises, and Ayurvedic medicines perfectly suited for your body type.</p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="bg-stone-50 p-8 rounded-xl shadow-sm border border-stone-100 text-center hover:shadow-md transition">
+                        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-2xl font-bold text-green-600">3</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Live Better</h3>
+                        <p class="text-gray-600">Follow your custom low-cost daily itinerary (Dinacharya) to achieve balance, health, and wellness.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p>&copy; 2024 AyurRAG. Bridging Ancient Wisdom and Modern AI.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

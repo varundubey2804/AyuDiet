@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Recommendations | AyurRAG</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+
+        /* Markdown Styling */
+        .markdown-body h1 { font-size: 2.25rem; font-weight: 700; margin-bottom: 1.5rem; color: #1f2937; }
+        .markdown-body h2 { font-size: 1.875rem; font-weight: 600; margin-bottom: 1.25rem; color: #374151; }
+        .markdown-body h3 { font-size: 1.5rem; font-weight: 600; margin-bottom: 1rem; color: #047857; margin-top: 2rem; border-bottom: 2px solid #e5e7eb; padding-bottom: 0.5rem; }
+        .markdown-body p { margin-bottom: 1rem; color: #4b5563; line-height: 1.75; }
+        .markdown-body ul { list-style-type: disc; margin-bottom: 1.5rem; padding-left: 2rem; color: #4b5563; }
+        .markdown-body ol { list-style-type: decimal; margin-bottom: 1.5rem; padding-left: 2rem; color: #4b5563; }
+        .markdown-body li { margin-bottom: 0.5rem; }
+        .markdown-body strong { font-weight: 600; color: #111827; }
+    </style>
+</head>
+<body class="bg-stone-50 text-gray-800 flex flex-col min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="/" class="text-2xl font-bold text-green-600 flex items-center gap-2">
+                        AyurRAG
+                    </a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="/" class="text-green-600 font-medium px-3 py-2 rounded-md hover:bg-green-50">Home</a>
+                    <a href="/assessment" class="bg-green-600 text-white font-medium px-4 py-2 rounded-md hover:bg-green-700 transition">Retake Assessment</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto space-y-8">
+
+            <!-- Dosha Result Banner -->
+            <div class="bg-gradient-to-r from-green-600 to-teal-700 rounded-2xl shadow-lg p-8 text-center text-white relative overflow-hidden">
+                <div class="absolute inset-0 opacity-10 bg-[url('https://images.unsplash.com/photo-1544367567-0f2fcb046e70?q=80&w=2070&auto=format&fit=crop')] bg-cover"></div>
+                <div class="relative z-10">
+                    <h2 class="text-lg font-medium text-green-100 tracking-wide uppercase">Your Dominant Dosha</h2>
+                    <h1 class="text-5xl font-extrabold mt-2 mb-4" id="doshaResult">Calculating...</h1>
+                </div>
+            </div>
+
+            <!-- Detailed Advice Container -->
+            <div class="bg-white rounded-2xl shadow-xl border border-stone-200 p-8 md:p-12">
+
+                <!-- Food Recommendations Links (Generated from foods array) -->
+                <div id="recipeLinksContainer" class="mb-8 p-6 bg-orange-50 rounded-xl border border-orange-100 hidden">
+                    <h3 class="text-xl font-semibold text-orange-800 mb-4 flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                        </svg>
+                        Curated Recipes for You
+                    </h3>
+                    <ul id="recipeList" class="space-y-3">
+                        <!-- Populated by JS -->
+                    </ul>
+                </div>
+
+                <!-- Markdown Content Container -->
+                <div id="markdownAdvice" class="markdown-body">
+                    <p class="text-center text-gray-500 animate-pulse">Loading your personalized Ayurvedic report...</p>
+                </div>
+            </div>
+
+            <div class="text-center mt-8">
+                <a href="/assessment" class="inline-flex items-center text-green-600 font-medium hover:text-green-800 transition">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                    Back to Assessment
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center text-sm">
+            <p>&copy; 2024 AyurRAG. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Retrieve data from sessionStorage
+            const resultDataStr = sessionStorage.getItem('ayurResult');
+
+            if (!resultDataStr) {
+                // If no data, redirect back to assessment
+                window.location.href = '/assessment';
+                return;
+            }
+
+            const data = JSON.parse(resultDataStr);
+
+            // Populate Dosha
+            document.getElementById('doshaResult').textContent = data.dosha;
+
+            // Render Markdown Advice
+            if (data.advice_markdown) {
+                document.getElementById('markdownAdvice').innerHTML = marked.parse(data.advice_markdown);
+            }
+
+            // Populate Recipe Links if available
+            if (data.foods && data.foods.length > 0) {
+                const recipeContainer = document.getElementById('recipeLinksContainer');
+                const recipeList = document.getElementById('recipeList');
+
+                recipeContainer.classList.remove('hidden');
+
+                data.foods.forEach(food => {
+                    const li = document.createElement('li');
+
+                    if (food.url && food.url !== '#') {
+                        li.innerHTML = `<a href="${food.url}" target="_blank" class="text-orange-600 hover:text-orange-800 font-medium hover:underline flex items-center gap-1">
+                                            <span>🍛 ${food.name}</span>
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+                                        </a>`;
+                    } else {
+                        li.innerHTML = `<span class="text-orange-700 font-medium">🍛 ${food.name}</span>`;
+                    }
+                    recipeList.appendChild(li);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
