@@ -2,7 +2,7 @@ import os
 from langchain_community.document_loaders import CSVLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.vectorstores import FAISS
-from langchain_ollama import OllamaEmbeddings
+from langchain_community.embeddings import HuggingFaceEmbeddings
 
 def create_vectorstore(data_path="data/AyurGenixAI_Dataset.csv"):
     if not os.path.exists(data_path):
@@ -21,7 +21,7 @@ def create_vectorstore(data_path="data/AyurGenixAI_Dataset.csv"):
     chunks = splitter.split_documents(docs)
 
     print("🧠 Generating Embeddings (this may take time)...")
-    embeddings = OllamaEmbeddings(model="nomic-embed-text")
+    embeddings = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
     
     # Create FAISS vectorstore
     vectorstore = FAISS.from_documents(chunks, embeddings)
